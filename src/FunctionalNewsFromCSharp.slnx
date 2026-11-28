@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="FunctionalNewsFromCSharp.Tests/FunctionalNewsFromCSharp.Tests.csproj" />
+  <Project Path="FunctionalNewsFromCSharp/FunctionalNewsFromCSharp.csproj" />
+  <Project Path="MinimalApiWithUnion/MinimalApiWithUnion.csproj" />
+  <Project Path="SearchPeople/SearchPeople.csproj" />
+</Solution>

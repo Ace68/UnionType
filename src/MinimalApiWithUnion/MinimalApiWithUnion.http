@@ -1,0 +1,11 @@
+@MinimalApiWithUnion_HostAddress = http://localhost:5250
+
+GET {{MinimalApiWithUnion_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{MinimalApiWithUnion_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
