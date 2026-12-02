@@ -23,9 +23,7 @@ public static class SearchWithInterface
             return attendee;
 
         var organizer = SharedKernelWithInterface.Organizers.FirstOrDefault(o => o.Name.Equals(name, StringComparison.CurrentCultureIgnoreCase));
-        if (organizer is not null)
-            return organizer;
-            
-        throw new ArgumentException($"No organizer found with name {name}");
+        return organizer 
+               ?? throw new ArgumentException($"No organizer found with name {name}");
     }
 }

@@ -3,7 +3,7 @@
 public record PaymentSucceeded(string TransactionId);
 public record PaymentFailed(string Reason);
 public record VerificationRequired(Uri VerificationUrl);
-// public record PendingApproval(string TransactionIdl, string Message);
+//public record PendingApproval(string TransactionIdl, string Message);
 
 public union PaymentResult(
     PaymentSucceeded,

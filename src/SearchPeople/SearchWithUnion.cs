@@ -9,10 +9,22 @@ public static class SearchWithUnion
             Console.Write("Enter name to look up: ");
             var nameToSearch = Console.ReadLine()!;
             
-            var person = LookForPerson(nameToSearch);
-            
-            Console.WriteLine($"Name: {person}");
+            var personResult = LookForPerson(nameToSearch);
 
+            var message = personResult switch
+            {
+                SharedKernelWithUnion.Attendee attendee =>
+                    $"I found an attendee with name: {attendee.Name} from Company {attendee.Company} and with email: {attendee.Email}",
+
+                SharedKernelWithUnion.Organizer organizer =>
+                    $"I found an organizer with name: {organizer.Name} from Community {organizer.Community}",
+
+                string => ""
+            };
+            
+            //Console.WriteLine(personResult.ToMessage);
+            Console.WriteLine(message);
+            
         } while (true);
     }
     
@@ -23,10 +35,9 @@ public static class SearchWithUnion
             return attendee;
 
         var organizer = SharedKernelWithUnion.Organizers.FirstOrDefault(o => o.Name.Equals(name, StringComparison.CurrentCultureIgnoreCase));
-        if (organizer is not null)
-            return organizer;
         
-        return $"No person found with name {name}";
+        return organizer is not null
+            ? organizer
+            : $"No person found with name {name}";
     }
-
 }

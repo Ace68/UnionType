@@ -11,9 +11,22 @@ public static class SearchWithResultAndInterface
             Console.Write("Enter name to look up: ");
             var nameToSearch = Console.ReadLine()!;
             
-            var person = LookForPerson(nameToSearch);
-            
-            Console.WriteLine($"Name: {person}");
+            var personResult = LookForPerson(nameToSearch);
+
+            var message = personResult.Match(
+                person => person switch
+                {
+                    SharedKernelWithInterface.Attendee attendee =>
+                        $"I found an attendee with name: {attendee.Name} from Company {attendee.Company} and with email: {attendee.Email}",
+
+                    SharedKernelWithInterface.Organizer organizer =>
+                        $"I found an organizer with name: {organizer.Name} from Community {organizer.Community}",
+
+                    _ => $"I found a person with name: {person.Name}"
+                },
+                error => error.Message);
+
+            Console.WriteLine(message);
 
         } while (true);
     }
@@ -25,9 +38,9 @@ public static class SearchWithResultAndInterface
             return Result<SharedKernelWithInterface.IPerson>.Success(attendee);
 
         var organizer = SharedKernelWithInterface.Organizers.FirstOrDefault(o => o.Name.Equals(name, StringComparison.CurrentCultureIgnoreCase));
-        if (organizer is not null)
-            return Result<SharedKernelWithInterface.IPerson>.Success(organizer);
-            
-        return Result<SharedKernelWithInterface.IPerson>.Error($"No person found with name {name}");
+        
+        return organizer is not null 
+            ? Result<SharedKernelWithInterface.IPerson>.Success(organizer) 
+            : Result<SharedKernelWithInterface.IPerson>.Error($"No person found with name {name}");
     }   
 }

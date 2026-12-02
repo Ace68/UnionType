@@ -9,9 +9,9 @@ public static class SearchWithException
             Console.Write("Enter name to look up: ");
             var nameToSearch = Console.ReadLine()!;
             
-            var person = LookForPerson(nameToSearch);
+            var personName = LookForPerson(nameToSearch);
             
-            Console.WriteLine($"Name: {person}");
+            Console.WriteLine($"Name: {personName}");
 
         } while (true);
     }
@@ -23,9 +23,9 @@ public static class SearchWithException
             return attendee.Name;
 
         var organizer = SharedKernelWithInterface.Organizers.FirstOrDefault(o => o.Name.Equals(name, StringComparison.CurrentCultureIgnoreCase));
-        if (organizer is not null)
-            return organizer.Name;
-            
-        throw new ArgumentException($"No organizer found with name {name}");
+        
+        return organizer is not null 
+            ? organizer.Name 
+            : throw new ArgumentException($"No organizer or attendee found with name {name}");
     }
 }
